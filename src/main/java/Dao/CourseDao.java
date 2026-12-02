@@ -75,4 +75,33 @@ public class CourseDao {
 			e.printStackTrace();
 		}
 	}
+	
+	public Course getCourseById(int courseid) {
+		Course course = null;
+
+		try {
+			PreparedStatement pst = connection.prepareStatement("select * from courses where courseid=?");
+			
+			pst.setInt(1, courseid);
+			
+			ResultSet rs = pst.executeQuery();
+			
+			if (rs.next()) {
+				course = new Course();
+				
+				course.setCourseid(rs.getInt("courseid"));
+				course.setCoursename(rs.getString("coursename"));
+				course.setDuration(rs.getInt("duration"));
+				course.setCategory(rs.getString("category"));
+				course.setFees(rs.getInt("fees"));
+				
+			}
+			
+			
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return course;
+	}
 }

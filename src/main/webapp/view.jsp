@@ -77,7 +77,7 @@
 	            <i class="fa fa-trash" aria-hidden="true"></i>
 	            </a>
 	            |
-	            <a href="edit.jsp" 
+	            <a href="CourseServlet?action=edit&courseid=${course.courseid}" 
 	            onclick="return confirm('Are you sure you want to edit the Course?')">
 	            <i class="fa fa-edit" aria-hidden="true"></i>
 	            </a>

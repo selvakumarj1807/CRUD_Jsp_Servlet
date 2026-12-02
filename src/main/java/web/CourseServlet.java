@@ -42,6 +42,22 @@ public class CourseServlet extends HttpServlet{
     		return;
     	}
     	
+    	// Get Course By ID
+    	
+    	if ("edit".equals(action)) {
+			int courseid = Integer.parseInt(request.getParameter("courseid"));
+			
+			Course course = dao.getCourseById(courseid);
+			
+			request.setAttribute("course", course);
+			
+			RequestDispatcher rd = request.getRequestDispatcher("edit.jsp");
+			
+			rd.forward(request, response);
+			
+			return;
+		}
+    	
     	// Get All Course
 
 		List<Course> courses = dao.getAllCourses();
