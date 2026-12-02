@@ -93,6 +93,10 @@ public class CourseServlet extends HttpServlet{
 			
 			response.sendRedirect("CourseServlet");
 		} else {
+			course.setCourseid(Integer.parseInt(courseid));
+			
+			dao.updateCourse(course);
+			
 			response.sendRedirect("CourseServlet");
 		}
 		

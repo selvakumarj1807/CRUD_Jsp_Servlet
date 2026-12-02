@@ -104,4 +104,22 @@ public class CourseDao {
 		}
 		return course;
 	}
+	
+	public void updateCourse(Course course) {
+		try {
+			PreparedStatement pst = connection.prepareStatement("update courses set coursename=?, fees=?, category=?, duration=? where courseid=?");
+			
+			pst.setString(1, course.getCoursename());
+			pst.setInt(2, course.getFees());
+			pst.setString(3, course.getCategory());
+			pst.setInt(4, course.getDuration());
+			pst.setInt(5, course.getCourseid());
+			
+			pst.executeUpdate();
+			
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
 }
