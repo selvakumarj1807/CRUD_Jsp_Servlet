@@ -13,7 +13,7 @@ public class DbConnect {
 			
 			connection =
 		       DriverManager.getConnection(
-		    		   "jdbc:mysql://localhost:3306/cms",
+		    		   "jdbc:mysql://localhost:3306/course_db",
 		               "root",
 		               "Admin123");
 			

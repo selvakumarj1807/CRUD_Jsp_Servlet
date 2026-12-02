@@ -115,3 +115,17 @@ Step 07:
 --------
 
 Right Click (db/DbConnect.java) --> Run As --> Java Application & Check Console for Check Db Connection
+
+Step 08:
+--------
+
+create Course.java(class file & select abstract inherit method) into model package. And Write Using given values  
+
+	private int courseid;
+	private String coursename;
+	private int duration;
+	private String category;
+
+Write above variables into Course.java file & right click --> Source --> Generate Getter & Setter Function & Select for all above variable
+
+Course.java file & right click --> Source --> Generate toString()
