@@ -62,4 +62,17 @@ public class CourseDao {
 			e.printStackTrace();
 		}
 	}
+	
+	public void deleteCourse(int courseid) {
+		try {
+			PreparedStatement pst = connection.prepareStatement("DELETE from courses where courseid=?");
+			pst.setInt(1, courseid);
+			
+			pst.executeUpdate();
+			
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
 }

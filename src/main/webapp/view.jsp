@@ -72,11 +72,11 @@
 	          <td scope="col"><c:out value="${course.duration}" /></td>
 	          <td scope="col"><c:out value="${course.fees}" /></td>
 	          <td scope="col">
-	            <a href="#" 
+	            <a href="CourseServlet?action=delete&courseid=${course.courseid}" 
 	            onclick="return confirm('Are you sure you want to delete the Course?')">
 	            <i class="fa fa-trash" aria-hidden="true"></i>
 	            </a>
-	            
+	            |
 	            <a href="edit.jsp" 
 	            onclick="return confirm('Are you sure you want to edit the Course?')">
 	            <i class="fa fa-edit" aria-hidden="true"></i>

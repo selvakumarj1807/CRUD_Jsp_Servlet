@@ -29,6 +29,20 @@ public class CourseServlet extends HttpServlet{
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 		// response.getWriter().append("Served at: ").append(request.getContextPath());		
+    	
+    	// Delete Course
+		
+    	String action = request.getParameter("action");
+    			
+    	if (action != null && action.equals("delete")) {
+    		int courseid = Integer.parseInt(request.getParameter("courseid"));
+    				
+    		dao.deleteCourse(courseid);
+    		response.sendRedirect("CourseServlet");
+    		return;
+    	}
+    	
+    	// Get All Course
 
 		List<Course> courses = dao.getAllCourses();
 		
@@ -39,6 +53,8 @@ public class CourseServlet extends HttpServlet{
 		RequestDispatcher view = request.getRequestDispatcher("view.jsp");
 		
 		view.forward(request, response);
+		
+		
 	}
     
     
