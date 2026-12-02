@@ -40,6 +40,31 @@ public class CourseServlet extends HttpServlet{
 		
 		view.forward(request, response);
 	}
+    
+    
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		// TODO Auto-generated method stub
+		// doGet(request, response);
+		
+		Course course = new Course();
+		
+		course.setCoursename(request.getParameter("coursename"));
+		course.setCategory(request.getParameter("category"));
+		
+		course.setDuration(Integer.parseInt(request.getParameter("duration"))); 
+		course.setFees(Integer.parseInt(request.getParameter("fees")));
+		
+		String courseid = request.getParameter("courseid");
+		
+		if (courseid == null || courseid.isEmpty()) {
+			dao.addCourse(course);
+			
+			response.sendRedirect("CourseServlet");
+		} else {
+			response.sendRedirect("CourseServlet");
+		}
+		
+	}
 
 
 

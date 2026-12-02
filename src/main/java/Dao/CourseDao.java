@@ -1,6 +1,7 @@
 package Dao;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -42,5 +43,23 @@ public class CourseDao {
 		}
 		
 		return courses;
+	}
+	
+	public void addCourse(Course course) {
+		try {
+			PreparedStatement pst = connection.prepareStatement("insert into courses (coursename, category, duration, fees)"
+		+ " values (?, ?, ?, ?)");
+			
+			pst.setString(1, course.getCoursename());
+			pst.setString(2, course.getCategory());
+			pst.setInt(3, course.getDuration());
+			pst.setInt(4, course.getFees());
+			
+			pst.executeUpdate();
+			
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 	}
 }

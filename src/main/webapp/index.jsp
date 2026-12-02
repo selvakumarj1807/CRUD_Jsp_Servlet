@@ -1,5 +1,5 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
 
@@ -43,14 +43,14 @@
 
 
   <h4>Course Management</h4>
-  <form>
+  <form action="CourseServlet" method="post">
     <div class="container forn-dlt">
       <div class="row g-3 align-items-center">
         <div class="col-auto col-lg-4">
           <label for="inputPassword6" class="col-form-label">Course Name :</label>
         </div>
         <div class="col-auto col-lg-8">
-          <input type="text" id="inputPassord6" class="form-control" aria-describedby="passwordHelpInline">
+          <input type="text" id="inputPassord6" name="coursename" class="form-control" aria-describedby="passwordHelpInline">
         </div>
       </div>
 
@@ -59,7 +59,7 @@
           <label for="inputPassword6" class="col-form-label">Course Duration :</label>
         </div>
         <div class="col-auto col-lg-8">
-          <input type="text" id="inputPassword6" class="form-control" aria-describedby="passwordHelpInline">
+          <input type="text" id="inputPassword6" name="duration" class="form-control" aria-describedby="passwordHelpInline">
         </div>
       </div>
 
@@ -68,7 +68,7 @@
           <label for="inputPassword6" class="col-form-label">Category :</label>
         </div>
         <div class="col-auto col-lg-8">
-          <select class="form-select" aria-label="Default select example">
+          <select class="form-select" aria-label="Default select example" name="category">
             <option selected>Select Category</option>
             <option value="1">One</option>
             <option value="2">Two</option>
@@ -83,7 +83,7 @@
           <label for="inputPassword6" class="col-form-label">Course Fee :</label>
         </div>
         <div class="col-auto col-lg-8">
-          <input type="text" id="inputPassword6" class="form-control" aria-describedby="passwordHelpInline">
+          <input type="text" id="inputPassword6" name="fees" class="form-control" aria-describedby="passwordHelpInline">
         </div>
       </div>
 
