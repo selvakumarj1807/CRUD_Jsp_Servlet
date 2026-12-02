@@ -13,3 +13,105 @@ Step 03:
 Add Jsp Files --> src/main/webapp --> index.jsp, view.jsp, edit.jsp, css/style.css
 
 Right Click Project Folder --> Run as --> Run on Server
+
+Step 04:
+--------
+Add Below Dependency in your pom.xml file using https://mvnrepository.com/
+
+1. MySQL Connector/J
+
+2. Jakarta Servlet API
+
+3. Jakarta Standard Tag Library API
+
+4. Jakarta Standard Tag Library Implementation
+
+like
+
+<dependencies>
+  	<!-- Source: https://mvnrepository.com/artifact/com.mysql/mysql-connector-j -->
+	<dependency>
+	    <groupId>com.mysql</groupId>
+	    <artifactId>mysql-connector-j</artifactId>
+	    <version>9.7.0</version>
+	    <scope>compile</scope>
+	</dependency>
+	
+	<!-- Source: https://mvnrepository.com/artifact/jakarta.servlet/jakarta.servlet-api -->
+	<dependency>
+	    <groupId>jakarta.servlet</groupId>
+	    <artifactId>jakarta.servlet-api</artifactId>
+	    <version>6.2.0-M2</version>
+	    <scope>provided</scope>
+	</dependency>
+	
+	<!-- Source: https://mvnrepository.com/artifact/jakarta.servlet.jsp.jstl/jakarta.servlet.jsp.jstl-api -->
+	<dependency>
+	    <groupId>jakarta.servlet.jsp.jstl</groupId>
+	    <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+	    <version>3.1.0-M1</version>
+	    <scope>compile</scope>
+	</dependency>
+	
+	<!-- Source: https://mvnrepository.com/artifact/org.glassfish.web/jakarta.servlet.jsp.jstl -->
+	<dependency>
+	    <groupId>org.glassfish.web</groupId>
+	    <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+	    <version>3.0.1</version>
+	    <scope>compile</scope>
+	</dependency>
+  </dependencies>
+
+Step 05:
+--------
+
+Java Resources --> src/main/java & right click then create packages(Dao, db, model, web)
+
+create DbConnect.java(class file) into db package. And Write Using given link  
+
+mysql jdbc connection --> 7.1 Connecting to MySQL Using the JDBC DriverManager ...
+
+https://dev.mysql.com/doc/connector-j/en/connector-j-usagenotes-connect-drivermanager.html
+
+Step 06:
+--------
+
+-- 1. Create Database
+
+CREATE DATABASE course_db;
+
+-- 2. Select Database
+
+USE course_db;
+
+-- 3. Create Table
+
+CREATE TABLE courses (
+    courseid INT PRIMARY KEY AUTO_INCREMENT,
+    coursename VARCHAR(50),
+    duration INT,
+    category VARCHAR(50),
+    fees INT
+);
+
+-- 4. Verify Table Structure
+
+DESC courses;
+
+-- 5. Insert Sample Records
+
+INSERT INTO courses (coursename, duration, category, fees)
+VALUES
+('Python Full Stack', 90, 'Programming', 25000),
+('Java Full Stack', 90, 'Programming', 30000),
+('Data Analytics', 60, 'Analytics', 20000),
+('Data Engineering', 120, 'Data Science', 35000);
+
+-- 6. Display Records
+
+SELECT * FROM courses;
+
+Step 07:
+--------
+
+Right Click (db/DbConnect.java) --> Run As --> Java Application & Check Console for Check Db Connection
