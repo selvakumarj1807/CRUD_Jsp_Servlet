@@ -6,3 +6,10 @@ Step 02:
 --------
 
 Configure to Maven Project
+
+Step 03:
+--------
+
+Add Jsp Files --> src/main/webapp --> index.jsp, view.jsp, edit.jsp, css/style.css
+
+Right Click Project Folder --> Run as --> Run on Server
